@@ -7,9 +7,20 @@ import type {
   FgoSimpleResponse,
   FgoStatusResponse,
 } from "./types";
+import {
+  anulareFacturaV2,
+  emitereFacturaV2,
+  isFgoV2Enabled,
+  printFacturaV2,
+  stergereFacturaV2,
+} from "./v2";
 
 /**
  * FGO API client — wrap peste https://api.fgo.ro/v1/ (sau testuat).
+ *
+ * v1 e depreciat. Când există FGO_API_KEY, fiecare funcție de mai jos
+ * trece pe API-ul v2 (./v2.ts), cu aceleași intrări și ieșiri. Fără cheie
+ * rămâne pe v1 — scoaterea cheii de pe Vercel e calea de întoarcere.
  *
  * Hash-ul: SHA-1 uppercase de concat(CodUnic + PrivateKey + <context>)
  * Contextul diferă după endpoint:
@@ -112,6 +123,7 @@ export async function emitereFactura(payload: {
   dataEmitere?: string;
   dataScadenta?: string;
 }): Promise<FgoEmitereResponse> {
+  if (isFgoV2Enabled()) return emitereFacturaV2(payload);
   const codUnic = requireEnv("FGO_COD_UNIC");
   const privateKey = requireEnv("FGO_PRIVATE_KEY");
   const serie = requireEnv("FGO_SERIE");
@@ -143,6 +155,7 @@ export async function printFactura(args: {
   numar: string;
   serie: string;
 }): Promise<FgoPrintResponse> {
+  if (isFgoV2Enabled()) return printFacturaV2(args);
   const codUnic = requireEnv("FGO_COD_UNIC");
   const privateKey = requireEnv("FGO_PRIVATE_KEY");
   const platformaUrl = requireEnv("FGO_PLATFORMA_URL");
@@ -161,6 +174,7 @@ export async function anulareFactura(args: {
   numar: string;
   serie: string;
 }): Promise<FgoSimpleResponse> {
+  if (isFgoV2Enabled()) return anulareFacturaV2(args);
   const codUnic = requireEnv("FGO_COD_UNIC");
   const privateKey = requireEnv("FGO_PRIVATE_KEY");
   const platformaUrl = requireEnv("FGO_PLATFORMA_URL");
@@ -179,6 +193,7 @@ export async function stergereFactura(args: {
   numar: string;
   serie: string;
 }): Promise<FgoSimpleResponse> {
+  if (isFgoV2Enabled()) return stergereFacturaV2(args);
   const codUnic = requireEnv("FGO_COD_UNIC");
   const privateKey = requireEnv("FGO_PRIVATE_KEY");
   const platformaUrl = requireEnv("FGO_PLATFORMA_URL");
