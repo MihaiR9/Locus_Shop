@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const FRAME_COUNT = 3;
+const FRAME_COUNT = 2;
 const INTERVAL = 5500;
 
 /**
- * Renders the hero pager (01 / 02 / 03) and drives the carousel by toggling
+ * Renders the hero pager (01 / 02) and drives the carousel by toggling
  * `.is-active` on sibling `.hero-frame` nodes via DOM queries — mirrors
  * Landing_V1.html exactly. Frames themselves are server-rendered in <Hero>.
  */

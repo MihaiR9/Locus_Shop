@@ -5,12 +5,10 @@ import Image from "next/image";
 import { BottleInner, BottleSvg } from "@/components/landing/bottle-svg";
 import { productPhoto, type Wine } from "@/lib/wines";
 
-const CONTEXTS = [
-  { key: "ctx-1", label: "Studio" },
-  { key: "ctx-2", label: "În vie" },
-  { key: "ctx-3", label: "Pe lemn" },
-  { key: "ctx-4", label: "În pivniță" },
-] as const;
+// Doar cadrul de studio are fotografie reală. „În vie" (ctx-2), „Pe lemn"
+// (ctx-3) și „În pivniță" (ctx-4) erau aceeași sticlă pe alt fundal — le
+// adăugăm înapoi aici când avem pozele lor; stilurile au rămas în globals.css.
+const CONTEXTS = [{ key: "ctx-1", label: "Studio" }] as const;
 
 export function WineGallery({ wine }: { wine: Wine }) {
   const [active, setActive] = useState<(typeof CONTEXTS)[number]["key"]>("ctx-1");
@@ -32,11 +30,11 @@ export function WineGallery({ wine }: { wine: Wine }) {
             <span className={`ctx ${c.key}`} aria-hidden="true" />
             {photo ? (
               <Image
+                className="product-photo"
                 src={photo}
                 alt={`${wine.name} — ${wine.code}`}
                 width={120}
                 height={120}
-                style={{ width: "100%", height: "100%", objectFit: "contain" }}
               />
             ) : (
               <BottleSvg color={wine.bottleColor} gama={wine.gama} code={wine.code} />
@@ -48,7 +46,7 @@ export function WineGallery({ wine }: { wine: Wine }) {
         <span className={`bg ${active}`} aria-hidden="true" />
         {photo ? (
           <Image
-            className="bottle"
+            className="bottle product-photo"
             src={photo}
             alt={`Sticla ${wine.name} ${wine.code}`}
             width={800}

@@ -8,11 +8,11 @@ export function Hero() {
     <section className="hero" id="acasa" aria-label="Hero">
       <div className="hero-stage">
         {/*
-          Trei cadre care se rotesc (vezi HeroPager), toate cu fotografii.
-          Desaturarea primului cadru se face din CSS (.frame-1 .ken), nu în
-          fișier — o putem regla fără să reprocesăm imaginea. Al treilea e
-          deja adus în tonul celui de-al doilea în fișier (saturație redusă
-          + un voal bej), pentru că originalul era auriu și saturat.
+          Două cadre care se rotesc (vezi HeroPager). Desaturarea primului
+          cadru se face din CSS (.frame-1 .ken), nu în fișier — o putem regla
+          fără să reprocesăm imaginea. Al treilea cadru (cuvinte-amfora.jpg)
+          a fost scos până avem fotografia finală; stilurile .frame-3 au
+          rămas în globals.css.
         */}
         <div className="hero-frames" aria-hidden="true">
           <div className="hero-frame frame-1 is-active">
@@ -32,17 +32,6 @@ export function Hero() {
             <div className="ken">
               <Image
                 src="/photos/hero/cuvinte-rosu.jpg"
-                alt=""
-                fill
-                sizes="100vw"
-                quality={85}
-              />
-            </div>
-          </div>
-          <div className="hero-frame frame-3">
-            <div className="ken">
-              <Image
-                src="/photos/hero/cuvinte-amfora.jpg"
                 alt=""
                 fill
                 sizes="100vw"
