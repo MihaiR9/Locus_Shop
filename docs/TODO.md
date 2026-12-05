@@ -70,6 +70,19 @@ Ce există deja și cum se pornește:
 - Seturile de pe home (3 sticle) n-au preț pe litru — e obligatoriu și pentru ele?
 - Retur parțial (doar unele sticle): se datorează și transportul inițial?
 
+## 7. Backlink-uri și mențiuni externe (pentru Google și chat-urile AI) — adăugat 5 dec 2026
+
+Linkuri reale de pe alte site-uri către domeniul-locus.ro. Ajută la poziția în Google și la încrederea AI-urilor; indexarea e deja rezolvată (sitemap, Search Console, Bing, IndexNow). De la ușor la greu:
+
+1. **Profiluri proprii** — Instagram (există), pagină Facebook, LinkedIn firmă; toate cu link spre site. Profilurile noi se adaugă și în `sameAs` (`lib/seo/schema.ts`).
+2. **Vivino** — vinurile listate, cu link; apoi primele recenzii.
+3. **Locurile care vând vinul** — restaurante, vinoteci, magazine: link spre Domeniul Locus pe site-ul lor.
+4. **Asociația / ghidurile podgoriei Panciu**, liste de crame Vrancea–Galați, trasee viticole.
+5. **Presă locală și bloguri de vin** — „o cramă nouă din Buciumeni”. Claude poate scrie comunicatul și emailurile.
+6. **Concursuri de vin** — o medalie aduce link de la organizator și articole.
+
+Fără: backlink-uri cumpărate, rețele de bloguri, sute de directoare, linkuri sau pagini ascunse — Google le penalizează.
+
 ## Mici, fără grabă
 
 - `pauze` și `urme` sunt „în curând” pe home; `/parteneri`, `/pauze`, `/social` sunt ascunse din Google (`lib/seo/hidden-pages.ts`) până sunt gata.

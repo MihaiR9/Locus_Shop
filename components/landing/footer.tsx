@@ -46,6 +46,7 @@ export function Footer() {
             <li><Link href="/shop">Shop</Link></li>
             {/* <li><Link href="/parteneri">Parteneri</Link></li> */}
             <li><Link href="/contact">Contact</Link></li>
+            {/* <li><Link href="/intrebari-frecvente">Întrebări frecvente</Link></li> — ascuns până aprobă Mihai textele */}
           </ul>
           <h2 style={{ marginTop: 32 }}>Cumpără</h2>
           <ul>

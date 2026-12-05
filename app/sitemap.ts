@@ -17,6 +17,7 @@ const STATIC_ROUTES: { path: string; priority: number; freq: MetadataRoute.Sitem
   { path: "/parteneri", priority: 0.5, freq: "monthly" },
   { path: "/livrare", priority: 0.5, freq: "monthly" },
   { path: "/cum-cumperi", priority: 0.5, freq: "monthly" },
+  { path: "/intrebari-frecvente", priority: 0.6, freq: "monthly" },
   { path: "/termeni", priority: 0.3, freq: "yearly" },
   { path: "/confidentialitate", priority: 0.3, freq: "yearly" },
   { path: "/cookies", priority: 0.3, freq: "yearly" },

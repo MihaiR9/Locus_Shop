@@ -9,6 +9,7 @@ export const HIDDEN_FROM_SEARCH: readonly string[] = [
   "/parteneri", // oferta HoReCa nu e finalizată
   "/pauze", // gama nu are încă vinuri („în curând")
   "/social", // galeria e ascunsă până avem poze reale
+  "/intrebari-frecvente", // textele așteaptă aprobarea lui Mihai (5 dec 2026)
 ];
 
 export function isHiddenFromSearch(path: string): boolean {
