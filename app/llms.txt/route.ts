@@ -30,7 +30,7 @@ export async function GET(): Promise<Response> {
 
   const body = `# ${BRAND_NAME}
 
-> Producător de vin din Buciumeni, județul Galați, între podgoriile Panciu și Nicorești. Vinuri cu denumire de origine controlată (DOC-CMD Panciu), vândute direct de la cramă, cu livrare în toată România. Motto: un loc. un timp. un vin.
+> Producător de vin din Buciumeni, județul Galați, între podgoriile Panciu și Nicorești. Vinuri cu denumire de origine controlată (DOC-CMD Panciu), vândute online, direct de la producător, cu livrare în toată România. Motto: un loc. un timp. un vin.
 
 Crama se află pe o coamă de deal, la 45.98°N 27.30°E, la întâlnirea celor două areale viticole. Vinurile sunt din soiuri românești și clasice ale zonei: Fetească Regală, Fetească Neagră, Riesling Italian.
 
@@ -57,7 +57,7 @@ ${shipping}
 ## Despre
 
 - [Povestea locului](${absUrl("/despre")})
-- [Contact](${absUrl("/contact")}): office@domeniul-locus.ro · +40 752 232 912 · degustări la cramă, cu programare.
+- [Contact](${absUrl("/contact")}): office@domeniul-locus.ro · +40 752 232 912.
 
 ## Optional
 

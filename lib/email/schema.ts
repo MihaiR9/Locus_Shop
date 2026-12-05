@@ -509,7 +509,7 @@ export const NEWSLETTER_WELCOME: EmailTemplateDef = {
       label: "Paragraf 1",
       kind: "textarea",
       defaultValue:
-        "Mulțumim că te alături. De aici încolo, vei primi notițe rare din vie și pivniță — recolte, ediții limitate înainte să apară pe site, invitații la degustări la sediul din Buciumeni.",
+        "Mulțumim că te alături. De aici încolo, vei primi notițe rare din vie și pivniță — recolte, ediții limitate înainte să apară pe site și noutăți din Buciumeni.",
     },
     {
       key: "para_2",

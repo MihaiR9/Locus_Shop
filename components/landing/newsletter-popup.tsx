@@ -177,8 +177,7 @@ export function NewsletterPopup() {
               </h2>
               <p className="nl-pop-text">
                 Lasă-ne adresa de email și îți trimitem codul. Pe lângă el,
-                notițe din vie și invitații la degustări — doar când avem ce
-                povesti.
+                notițe din vie și ediții limitate — doar când avem ce povesti.
               </p>
 
               <form className="nl-pop-form" action={formAction} noValidate>

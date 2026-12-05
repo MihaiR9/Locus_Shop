@@ -9,8 +9,8 @@ export function Newsletter() {
           <h3>Locul, în cuvinte.</h3>
           <p>
             Notițe rare din vie și pivniță — recolte, ediții limitate înainte
-            să apară pe site, invitații la degustări și evenimente la sediul
-            din Buciumeni. Trimitem doar când chiar avem ce povesti.
+            să apară pe site și noutăți din Buciumeni. Trimitem doar când chiar
+            avem ce povesti.
           </p>
         </Reveal>
         <Reveal as="div">

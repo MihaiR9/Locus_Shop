@@ -6,7 +6,7 @@ import { INSTAGRAM_URL } from "@/lib/social-posts";
 import { pageOpenGraph } from "@/lib/seo/open-graph";
 
 const DESCRIPTION =
-  "Scrie-ne, sună-ne sau vino la o degustare. Centrul de Vinificație Buciumeni — programare prealabilă.";
+  "Scrie-ne sau sună-ne. Domeniul Locus, Buciumeni, județul Galați — răspundem la mesaje în cel mult 48 de ore.";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -28,8 +28,8 @@ export default function ContactPage() {
             <div className="eyebrow">Contact</div>
             <h1>Scrie-ne.</h1>
             <p className="lead">
-              Ne găsești la cramă în Buciumeni — degustările sunt cu programare.
-              Pentru orice altceva, lasă-ne un mesaj.
+              Pentru comenzi, întrebări despre vinuri sau colaborări — lasă-ne
+              un mesaj.
             </p>
           </Reveal>
         </section>
@@ -73,8 +73,6 @@ export default function ContactPage() {
               <div className="contact-info-block">
                 <span className="contact-info-label">Program</span>
                 <span className="contact-info-text">
-                  Degustări la cerere — programare prealabilă.
-                  <br />
                   Răspundem la mesaje în maxim 48h.
                 </span>
               </div>

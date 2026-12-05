@@ -1,5 +1,7 @@
 # Google Business Profile — Domeniul Locus
 
+> **În așteptare (5 dec 2026):** momentan nu se fac degustări și nu se vinde la cramă, deci nu vin clienți la locație. Google nu acceptă profiluri pentru afaceri doar online, așa că profilul se creează abia când încep vizitele sau degustările. Atunci se readaugă și mențiunile de pe /contact și din llms.txt.
+
 Texte gata de copiat în business.google.com. Totul se completează cu **contul firmei** (office@domeniul-locus.ro), ca Search Console, GA4 și GTM.
 
 Regula de aur: **numele, adresa, telefonul și site-ul identice peste tot** (profil, site, Vivino, Instagram). Asistenții AI și Google leagă sursele după ele.
@@ -12,16 +14,18 @@ Regula de aur: **numele, adresa, telefonul și site-ul identice peste tot** (pro
 |---|---|
 | Nume firmă | `Domeniul Locus` — exact așa, fără „SRL”, fără cuvinte cheie adăugate (Google suspendă profilurile cu nume umplute) |
 | Categorie principală | `Cramă` (Winery) |
-| Categorii secundare | `Magazin de vinuri` — doar dacă se poate cumpăra și direct la cramă; altfel niciuna |
+| Categorii secundare | niciuna — la cramă nu se vinde vin direct (confirmat de Mihai, 5 dec 2026) |
 | Telefon | `+40 752 232 912` |
 | Site | `https://www.domeniul-locus.ro` |
-| Adresă | **adresa cramei din Buciumeni**, unde se fac degustările — de completat de Mihai |
+| Adresă | Cramă fără număr de stradă: scrii `Centrul de Vinificație Buciumeni`, localitatea `Buciumeni`, județul `Galați`, apoi **muți pinul pe hartă exact pe cramă**. Adresa rămâne vizibilă, pentru că degustările se fac acolo, cu programare. |
 | Program | „Fără program afișat” sau orele în care se răspunde la telefon; degustările sunt **cu programare** |
 | Link programări | `https://www.domeniul-locus.ro/contact` |
 | Zonă deservită | România (livrare în toată țara) |
-| Data deschiderii | anul în care a început crama — de completat |
+| Data deschiderii | `2025` — anul în care a pornit Domeniul Locus. Crama e din 1970, dar marca e din 2025. |
 
-> Adresa: pe site, schema organizației folosește acum sediul social din Galați (Str. Portului nr. 20). Dacă profilul primește adresa cramei din Buciumeni, schimbăm și schema de pe site pe aceeași adresă.
+> Adresa: pe site, schema organizației folosește acum sediul social din Galați (Str. Portului nr. 20). După ce profilul e creat cu crama din Buciumeni, schimbăm schema de pe site pe aceeași adresă (Buciumeni, Galați, fără stradă) și adăugăm coordonatele pinului.
+>
+> Verificare: fără număr de stradă, Google cere de obicei un **video** (drumul spre cramă, intrarea, semne că locul e al vostru: etichete, butoaie, acte). Nu folosi sediul din Galați pentru profil — acolo nu vin clienți.
 
 ---
 
