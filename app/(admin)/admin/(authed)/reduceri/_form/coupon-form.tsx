@@ -18,6 +18,8 @@ export type CouponFormValues = {
   maxUses: number | null;
   usedCount: number;
   active: boolean;
+  oncePerEmail: boolean;
+  subscribersOnly: boolean;
 };
 
 type Props = {
@@ -224,6 +226,38 @@ export function CouponForm({ mode, initial }: Props) {
               Lasă gol = fără limită. Folosit deja de{" "}
               <span className="font-mono">{initial.usedCount}</span> ori.
             </p>
+          </div>
+          <div className="grid gap-2 md:col-span-2">
+            <div className="flex items-start gap-2">
+              <input
+                type="checkbox"
+                id="once_per_email"
+                name="once_per_email"
+                defaultChecked={initial.oncePerEmail}
+                className="mt-0.5 rounded border-zinc-300"
+              />
+              <Label htmlFor="once_per_email" className="cursor-pointer leading-snug">
+                O singură dată pe email
+                <span className="block text-[11px] font-normal text-zinc-500">
+                  Comenzile anulate nu se numără.
+                </span>
+              </Label>
+            </div>
+            <div className="flex items-start gap-2">
+              <input
+                type="checkbox"
+                id="subscribers_only"
+                name="subscribers_only"
+                defaultChecked={initial.subscribersOnly}
+                className="mt-0.5 rounded border-zinc-300"
+              />
+              <Label htmlFor="subscribers_only" className="cursor-pointer leading-snug">
+                Doar pentru abonații la newsletter
+                <span className="block text-[11px] font-normal text-zinc-500">
+                  Emailul din comandă trebuie să fie abonat.
+                </span>
+              </Label>
+            </div>
           </div>
           <div className="grid gap-1.5 md:col-span-2">
             <Label htmlFor="expires_at">Expiră la</Label>

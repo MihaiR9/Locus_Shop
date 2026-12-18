@@ -11,6 +11,8 @@ export type CouponRow = {
   maxUses: number | null;
   usedCount: number;
   active: boolean;
+  oncePerEmail: boolean;
+  subscribersOnly: boolean;
   createdAt: string;
 };
 
@@ -63,6 +65,8 @@ export async function listCoupons(): Promise<CouponsListResult> {
     maxUses: c.max_uses,
     usedCount: c.used_count,
     active: c.active,
+    oncePerEmail: c.once_per_email,
+    subscribersOnly: c.subscribers_only,
     createdAt: c.created_at,
   }));
 
@@ -109,6 +113,8 @@ export async function getCouponByCode(
     maxUses: data.max_uses,
     usedCount: data.used_count,
     active: data.active,
+    oncePerEmail: data.once_per_email,
+    subscribersOnly: data.subscribers_only,
     createdAt: data.created_at,
   };
 }

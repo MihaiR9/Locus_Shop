@@ -12,7 +12,7 @@ Livrate azi: voucherele merg pentru clienți (RLS), checkout cu atenționări (b
 
 De reținut despre FGO: **ștergerea unei facturi nu coboară contorul seriei** — după ștergere, numărul următor se resetează manual în FGO (Setări → Serii documente → LOC). Textul de confirmare de la „Șterge factura” spune încă că numărul se eliberează singur — de corectat.
 
-Deschise din FGO / contabil: contul bancar e introdus de două ori în FGO (apare dublat pe factură); cota de accize 11 lei/hL e de confirmat (vinul liniștit avea istoric 0 lei/hL); factura apare „neîncasată” cu scadență, deși e plătită cu cardul.
+Deschise din FGO / contabil: contul bancar e introdus de două ori în FGO (apare dublat pe factură); factura apare „neîncasată” cu scadență, deși e plătită cu cardul.
 
 ## 1. Meta (următorul pas, început pe 13 oct)
 

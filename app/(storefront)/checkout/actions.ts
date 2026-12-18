@@ -15,6 +15,7 @@ import {
 import { SGR_PER_BOTTLE_RON, countBottles } from "@/lib/sgr";
 import { calculateSetDiscountCents } from "@/lib/sets";
 import { calculateExciseCents } from "@/lib/excise";
+import { checkCouponEmailRules } from "@/lib/coupons";
 import { saveAccountFromOrder } from "@/lib/account/defaults";
 import type {
   Billing,
@@ -152,12 +153,23 @@ export async function createOrder(
   const setResult = calculateSetDiscountCents(input.items, priceByCode);
   let discountCents = setResult.discountCents;
 
+  // Emailul comenzii: al contului, altfel cel din facturare / livrare.
+  // Calculat înainte de voucher — unele coduri sunt legate de email.
+  const currentUser = await getCurrentUser();
+  const guestEmail =
+    currentUser?.email ??
+    ("email" in input.billing
+      ? input.billing.email
+      : "email" in input.shipping
+        ? (input.shipping as { email: string }).email
+        : "");
+
   // Coupon
   if (input.couponCode && input.couponCode.trim().length > 0) {
     const code = input.couponCode.trim().toUpperCase();
     const { data: coupon } = await supabase
       .from("coupons")
-      .select("code, percent_off, fixed_off_cents, min_amount_cents, expires_at, max_uses, used_count, active")
+      .select("code, percent_off, fixed_off_cents, min_amount_cents, expires_at, max_uses, used_count, active, once_per_email, subscribers_only")
       .eq("code", code)
       .eq("active", true)
       .maybeSingle();
@@ -177,6 +189,9 @@ export async function createOrder(
         error: `Voucherul ${code} se aplică la peste ${coupon.min_amount_cents / 100} lei.`,
       };
     }
+
+    const emailRule = await checkCouponEmailRules(coupon, guestEmail, input.idempotencyKey);
+    if (!emailRule.ok) return { ok: false, error: emailRule.error };
 
     if (coupon.percent_off) {
       discountCents += Math.round((subtotalCents * coupon.percent_off) / 100);
@@ -203,16 +218,6 @@ export async function createOrder(
     0,
     subtotalCents - discountCents + shippingCents + sgrCents,
   );
-
-  // ── 4. Extract guest email from billing/shipping (or use logged-in)
-  const currentUser = await getCurrentUser();
-  const guestEmail =
-    currentUser?.email ??
-    ("email" in input.billing
-      ? input.billing.email
-      : "email" in input.shipping
-        ? (input.shipping as { email: string }).email
-        : "");
 
   // ── 5. Call the create_order Postgres function (atomic) ─────────
   const { data: rpcData, error: rpcError } = await supabase.rpc("create_order", {

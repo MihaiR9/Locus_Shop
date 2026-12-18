@@ -22,6 +22,8 @@ type CouponPayload = {
   expiresAt: string | null;
   maxUses: number | null;
   active: boolean;
+  oncePerEmail: boolean;
+  subscribersOnly: boolean;
 };
 
 function parsePayload(
@@ -75,6 +77,8 @@ function parsePayload(
       : null;
 
   const active = formData.get("active") === "on";
+  const oncePerEmail = formData.get("once_per_email") === "on";
+  const subscribersOnly = formData.get("subscribers_only") === "on";
 
   return {
     code,
@@ -85,6 +89,8 @@ function parsePayload(
     expiresAt,
     maxUses,
     active,
+    oncePerEmail,
+    subscribersOnly,
   };
 }
 
@@ -114,6 +120,8 @@ export async function createCoupon(formData: FormData): Promise<Result> {
       expires_at: payload.expiresAt,
       max_uses: payload.maxUses,
       active: payload.active,
+      once_per_email: payload.oncePerEmail,
+      subscribers_only: payload.subscribersOnly,
     })
     .select("code")
     .single();
@@ -164,6 +172,8 @@ export async function updateCoupon(
       expires_at: payload.expiresAt,
       max_uses: payload.maxUses,
       active: payload.active,
+      once_per_email: payload.oncePerEmail,
+      subscribers_only: payload.subscribersOnly,
     })
     .eq("id", current.id);
   if (error) return { ok: false, error: error.message };

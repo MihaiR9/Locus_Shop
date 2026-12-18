@@ -39,6 +39,8 @@ export default async function EditCouponPage({
         maxUses: coupon.maxUses,
         usedCount: coupon.usedCount,
         active: coupon.active,
+        oncePerEmail: coupon.oncePerEmail,
+        subscribersOnly: coupon.subscribersOnly,
       }}
     />
   );

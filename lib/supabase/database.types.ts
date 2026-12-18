@@ -186,7 +186,9 @@ export type Database = {
           id: string
           max_uses: number | null
           min_amount_cents: number
+          once_per_email: boolean
           percent_off: number | null
+          subscribers_only: boolean
           used_count: number
         }
         Insert: {
@@ -198,7 +200,9 @@ export type Database = {
           id?: string
           max_uses?: number | null
           min_amount_cents?: number
+          once_per_email?: boolean
           percent_off?: number | null
+          subscribers_only?: boolean
           used_count?: number
         }
         Update: {
@@ -210,7 +214,9 @@ export type Database = {
           id?: string
           max_uses?: number | null
           min_amount_cents?: number
+          once_per_email?: boolean
           percent_off?: number | null
+          subscribers_only?: boolean
           used_count?: number
         }
         Relationships: []

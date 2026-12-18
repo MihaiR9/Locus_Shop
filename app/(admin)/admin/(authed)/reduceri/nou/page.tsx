@@ -16,6 +16,8 @@ export default function NewCouponPage() {
         expiresAt: null,
         maxUses: null,
         usedCount: 0,
+        oncePerEmail: false,
+        subscribersOnly: false,
         active: true,
       }}
     />
